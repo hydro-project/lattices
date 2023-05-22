@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Lattice Math
 
 Lattices are a simple but powerful mathematic concept that can greatly simplify programming distributed systems.
@@ -65,7 +69,7 @@ numerical order. Additionally, it is a total order, meaning all pairs of items a
 
 ||
 | :---: |
-| ![A vertical number line starting at 1, with arrows pointing from 1 to 2, 2 to 3, etc.](img/max-int-ord.png) |
+| ![A vertical number line starting at 1, with arrows pointing from 1 to 2, 2 to 3, etc.](../img/max-int-ord.png) |
 | A visualization of the `max` total order over positive integers. |
 
 For the
@@ -74,7 +78,7 @@ subset of $b$ ($a \subset b$). If two sets have mismatched elements than they ar
 
 ||
 | :---: |
-| ![A graph showing the partial order of set-union with elements x, y, z. At the bottom is empty set, second row has singleton sets, third row has pairs, and top has a set with all three.](img/set-union-ord.png) |
+| ![A graph showing the partial order of set-union with elements x, y, z. At the bottom is empty set, second row has singleton sets, third row has pairs, and top has a set with all three.](../img/set-union-ord.png) |
 | A visualization of the set-union partial order over three elements, $x, y, z$. [By KSmrq](https://commons.wikimedia.org/wiki/File:Hasse_diagram_of_powerset_of_3.svg) |
 
 In the example diagram, $\{x\}$ is less (smaller) than $\{x, y\}$, so there is a path from the
