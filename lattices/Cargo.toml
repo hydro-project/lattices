@@ -27,9 +27,9 @@ lattices_macro = { path = "../lattices_macro", version = "=0.6.1-alpha.2" }
 roaring = { version = "0.11.0", default-features = false }
 sealed = "0.6.0"
 serde = { version = "1.0.197", features = ["derive"], optional = true, default-features = false }
-variadics = { version = "0.2.0-alpha.4", default-features = false }
+variadics = { version = "0.3.0", default-features = false }
 
 [dev-dependencies]
-variadics_macro = "0.8.0-alpha.3"
+variadics_macro = "0.9.0"
 rustversion = "1.0"
 trybuild = "1"
