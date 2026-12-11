@@ -68,7 +68,7 @@ comparable. But things get a bit more interesting with other lattices.
 
 ||
 | :---: |
-| ![A vertical number line starting at 1, with arrows pointing from 1 to 2, 2 to 3, etc.](../img/max-int-ord.png) |
+| ![A vertical number line starting at 1, with arrows pointing from 1 to 2, 2 to 3, etc.](img/max-int-ord.png) |
 | A visualization of the `max` total order over positive integers. |
 
 Let's consider the set-union lattice. As it turns out, the partial order created by the union
@@ -95,7 +95,7 @@ graph as well: (this is called a [Hasse diagram](https://en.wikipedia.org/wiki/H
 
 ||
 | :---: |
-| ![A graph showing the partial order of set-union with elements x, y, z. At the bottom is empty set, second row has singleton sets, third row has pairs, and top has a set with all three.](../img/set-union-ord.png) |
+| ![A graph showing the partial order of set-union with elements x, y, z. At the bottom is empty set, second row has singleton sets, third row has pairs, and top has a set with all three.](img/set-union-ord.png) |
 | A visualization of the set-union partial order over three elements, $x, y, z$. [By KSmrq](https://commons.wikimedia.org/wiki/File:Hasse_diagram_of_powerset_of_3.svg) |
 
 The directed paths represent things getting _larger_.

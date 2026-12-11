@@ -508,7 +508,9 @@ mod test {
                 };
                 let process_item_struct = process_item_struct(item);
                 let derive_lattice = derive_lattice(&process_item_struct);
-                hydro_build_utils::assert_snapshot!(prettyplease::unparse(&parse_quote! { #derive_lattice }));
+                insta::with_settings!({ prepend_module_to_snapshot => false }, {
+                    insta::assert_snapshot!(prettyplease::unparse(&parse_quote! { #derive_lattice }));
+                });
             }
         };
     }

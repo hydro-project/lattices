@@ -1,0 +1,8 @@
+[toolchain]
+channel = "1.100.1"
+components = [
+    "rustfmt",
+    "clippy",
+    # https://github.com/dtolnay/trybuild?tab=readme-ov-file#troubleshooting
+    "rust-src",
+]

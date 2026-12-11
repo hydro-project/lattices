@@ -1,5 +1,5 @@
 error[E0277]: the trait bound `String: Merge<String>` is not satisfied
- --> tests/compile-fail/stable/non_lattice_field.rs:3:10
+ --> tests/compile-fail/non_lattice_field.rs:3:10
   |
 3 | #[derive(Lattice)]
   |          ^^^^^^^ the trait `Merge<String>` is not implemented for `String`
@@ -17,7 +17,7 @@ error[E0277]: the trait bound `String: Merge<String>` is not satisfied
   = note: this error originates in the derive macro `Lattice` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0277]: the trait bound `String: IsBot` is not satisfied
- --> tests/compile-fail/stable/non_lattice_field.rs:3:10
+ --> tests/compile-fail/non_lattice_field.rs:3:10
   |
 3 | #[derive(Lattice)]
   |          ^^^^^^^ the trait `IsBot` is not implemented for `String`
@@ -35,7 +35,7 @@ error[E0277]: the trait bound `String: IsBot` is not satisfied
   = note: this error originates in the derive macro `Lattice` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0277]: the trait bound `String: IsTop` is not satisfied
- --> tests/compile-fail/stable/non_lattice_field.rs:3:10
+ --> tests/compile-fail/non_lattice_field.rs:3:10
   |
 3 | #[derive(Lattice)]
   |          ^^^^^^^ the trait `IsTop` is not implemented for `String`
@@ -53,7 +53,7 @@ error[E0277]: the trait bound `String: IsTop` is not satisfied
   = note: this error originates in the derive macro `Lattice` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 error[E0277]: the trait bound `String: LatticeFrom<String>` is not satisfied
- --> tests/compile-fail/stable/non_lattice_field.rs:3:10
+ --> tests/compile-fail/non_lattice_field.rs:3:10
   |
 3 | #[derive(Lattice)]
   |          ^^^^^^^ the trait `LatticeFrom<String>` is not implemented for `String`
