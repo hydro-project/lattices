@@ -1,5 +1,15 @@
 
 
+## v0.7.0 (2026-12-11)
+
+`lattices_macro` now lives in its own repository, [hydro-project/lattices](https://github.com/hydro-project/lattices),
+split out of [hydro-project/hydro](https://github.com/hydro-project/hydro) with its history preserved.
+
+### Chore (BREAKING)
+
+ - Removed the `hydro_build_utils` dependency and build script, which were only used by the tests. This also
+   removes the implicit `hydro_build_utils` feature that the optional dependency created.
+
 ## v0.6.1-alpha.1 (2026-09-30)
 
 ### Commit Statistics

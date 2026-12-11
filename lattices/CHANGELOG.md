@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.9.0 (2026-12-11)
+
+`lattices` now lives in its own repository, [hydro-project/lattices](https://github.com/hydro-project/lattices),
+split out of [hydro-project/hydro](https://github.com/hydro-project/hydro) with its history preserved.
+
+### New Features (BREAKING)
+
+ - Updated `variadics` to 0.3.0. `lattices` exposes `variadics` types and traits in its public API (e.g. in the
+   `ght` module), so downstream crates must also use `variadics` 0.3.
+
+### Bug Fixes
+
+ - Bound `Key`/`Item` on `Keyed`/`Collection` to build on the latest nightly
+   ([hydro-project/hydro#3410](https://github.com/hydro-project/hydro/pull/3410)).
+
+### Chore (BREAKING)
+
+ - Removed the `hydro_build_utils` dependency and build script, which were only used by the tests. This also
+   removes the implicit `hydro_build_utils` feature that the optional dependency created.
+ - `variadics_macro` is now only a dev-dependency.
+
+### Documentation
+
+ - Moved `lattice_math.md` into this repository's `docs/` directory, and pointed the README links at this
+   repository and docs.rs instead of hydro.run.
+
 ## 0.8.0-alpha.3 (2026-07-14)
 
 ### Documentation
