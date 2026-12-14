@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    # Weekly (Mondays 03:35 UTC), to catch breakage from new Rust releases and new dependency
+    # versions even when nothing in this repository changes.
+    - cron: "35 03 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  lint:
+    name: Lints, formatting, and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      # These use the toolchain pinned in `rust-toolchain.toml`.
+      - name: Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Clippy (`no_std`)
+        # Only the library supports `no_std`; the tests require `std`.
+        run: cargo clippy --locked --lib --no-default-features -- -D warnings
+      - name: Clippy (`no_std` + `alloc`)
+        run: cargo clippy --locked -p lattices --lib --no-default-features --features alloc -- -D warnings
+
+      # `rustfmt.toml` and `--cfg docsrs` use nightly-only features.
+      - name: Install nightly toolchain
+        run: rustup toolchain install nightly --profile minimal --component rustfmt
+      - name: Rustfmt
+        run: cargo +nightly fmt --all -- --check
+      - name: Docs
+        env:
+          RUSTDOCFLAGS: --cfg docsrs -D warnings
+        run: cargo +nightly doc --locked --no-deps --all-features
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      # Uses the toolchain pinned in `rust-toolchain.toml` and the committed `Cargo.lock`.
+      - name: Run tests
+        run: cargo test --locked --all-features --no-fail-fast
+
+  test-latest:
+    name: Tests (latest ${{ matrix.toolchain }}, latest dependencies)
+    # Toolchain or dependency drift isn't caused by the change under test, so only check it on the
+    # schedule (or on demand) rather than failing unrelated pull requests.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, nightly]
+    env:
+      # Overrides `rust-toolchain.toml`.
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+
+      # Downstream users don't get this repository's `Cargo.lock`, so test against the newest
+      # semver-compatible versions of all dependencies (e.g. new `variadics` releases).
+      - name: Update dependencies
+        run: cargo update
+
+      - name: Check `no_std`
+        run: cargo check --lib --no-default-features
+
+      - name: Run tests
+        # The compile-fail `.stderr` files only track the pinned toolchain.
+        run: cargo test --all-features --no-fail-fast -- --skip compile_fail
